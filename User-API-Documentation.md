@@ -189,7 +189,7 @@ this.http.patch("/users/1", body)
 .catch(/* error handling codes here */); 
   ```
 
-**Deletes A User**
+**Delete A User**
 ----
   Deletes user based on ID.
 
