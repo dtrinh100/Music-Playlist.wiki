@@ -82,7 +82,6 @@ CREATE TABLE `Song` (
 	`id` INT NOT NULL AUTO_INCREMENT,
 	`name` VARCHAR(255) NOT NULL,
 	`duration` INT NOT NULL,
-	`author` VARCHAR(255) NOT NULL,
 	PRIMARY KEY (`id`)
 );
 
@@ -90,6 +89,7 @@ ALTER TABLE `Contribution` ADD CONSTRAINT `Contribution_fk0` FOREIGN KEY (`song_
 ALTER TABLE `Contribution` ADD CONSTRAINT `Contribution_fk1` FOREIGN KEY (`username`) REFERENCES `User`(`username`);
 ALTER TABLE `Playlist` ADD CONSTRAINT `Playlist_fk0` FOREIGN KEY (`song_id`) REFERENCES `Song`(`id`);
 ALTER TABLE `Playlist` ADD CONSTRAINT `Playlist_fk1` FOREIGN KEY (`username`) REFERENCES `User`(`username`);
+
 ```
 
 ###### It should be noted that `Playlist` and `Contribution` both have an `id` as their primary key but that the combination of the fields `song_id` and `username` could also serve as a composite primary key. ######
@@ -105,4 +105,5 @@ DROP TABLE IF EXISTS `User`;
 DROP TABLE IF EXISTS `Contribution`;
 DROP TABLE IF EXISTS `Playlist`;
 DROP TABLE IF EXISTS `Song`;
+
 ```
