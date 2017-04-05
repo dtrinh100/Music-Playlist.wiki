@@ -27,4 +27,5 @@
  ```javascript
 this.http.get("/users")
 .map(/* some code to extract JSON  response data */)
-.catch(/* error handling codes here */); ``` 
+.catch(/* error handling codes here */); 
+  ```
