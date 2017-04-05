@@ -83,21 +83,25 @@ this.http.get("/users/1")
 
   `POST`
 
+*  **Data Params**
 
-* **Data Params**
+   **Required:**
  
- **Required:**
-  
-  `username=[string]`
-  `password=[string]`
+   `username=[string]`
+   
+   `password=[string]`
 
- **Optional:**
+   **Optional:**
   
-  `first_name=[string]`
-  `last_name=[string]`
-  `pic_url=[string]`
-  `contributions=[array]`
-  `my_playlist=[array]`
+   `first_name=[string]`
+  
+   `last_name=[string]`
+  
+   `pic_url=[string]`
+  
+   `contributions=[array]`
+  
+   `my_playlist=[array]`
 
  * **Success Response:**
   
