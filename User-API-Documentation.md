@@ -85,12 +85,15 @@ this.http.get("/users/1")
 
 
 * **Data Params**
- **Required:**
-  `username=[string]`
+ 
+**Required:**
+  
+`username=[string]`
   `password=[string]`
 
   **Optional:**
-  `first_name=[string]`
+  
+`first_name=[string]`
   `last_name=[string]`
   `pic_url=[string]`
   `contributions=[array]`
