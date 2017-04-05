@@ -106,7 +106,7 @@ this.http.get("/users/1")
  * **Success Response:**
   
 * **Code:** 201 <br />
-    **Content:** `[{ "id" : 1, "username": "dtrinh100", "password": "p@ss1234", "first_name": "David", "last_name": "", "pic_url": "www.example.com/pic", "contributions": [], "my_playlist": [] }]`
+    **Content:** `[{ "id" : 1, "username": "dtrinh100", "password": "p@ss1234", "first_name": "David", "last_name": "", "pic_url": "www.example.com/pic", "contributions": [/*array of strings*/], "my_playlist": [/*array of song objects*/] }]`
  
 * **Error Response:**
 
@@ -123,3 +123,67 @@ this.http.post("/users", body)
 
 * **Notes:**
 Passwords should never be passed through network as plain text. This is also for demo purposes only.
+
+**Update A User**
+----
+  Updates a user.
+
+* **URL**
+
+  /users/:userId
+
+* **Method:**
+  
+ 
+
+  `PUT`
+
+*  **URL Params**
+
+   **Required:**
+ 
+   `userId=[string]`
+   
+*  **Data Params**
+   
+
+   **Optional:**
+   `password=[string]`
+  
+   `first_name=[string]`
+  
+   `last_name=[string]`
+  
+   `pic_url=[string]`
+  
+   `contributions=[array]`
+  
+   `my_playlist=[array]`
+
+ * **Success Response:**
+  
+* **Code:** 200 <br />
+    **Content:** `[{  "password": "cleverpassword", "first_name": "David1", "last_name": "Trinh2", "pic_url": "www.example.com/newPic", "contributions": [/*some string*/], "my_playlist": /* New song object */ }]`
+ 
+* **Error Response:**
+
+* **Code:** 400 BAD REQUEST <br />
+    **Content:** `{ "error" : "Update format issues" }`
+
+OR
+
+* **Code:** 401 UNAUTHORIZED <br />
+    **Content:** `{ "error" : "Please login" }`
+
+OR
+
+* **Code:** 404 MISSING RESOURCE <br />
+    **Content:** `{ "error" : "No such user exists" }`
+
+ 
+* **Sample Call:**
+ ```javascript
+this.http.put("/users/1", body)
+.map(/* some code to extract JSON  response data */)
+.catch(/* error handling codes here */); 
+  ```
