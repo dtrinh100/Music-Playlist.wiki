@@ -188,3 +188,47 @@ this.http.patch("/users/1", body)
 .map(/* some code to extract JSON  response data */)
 .catch(/* error handling codes here */); 
   ```
+
+**Deletes A User**
+----
+  Deletes user based on ID.
+
+* **URL**
+
+  /users/:userId
+
+* **Method:**
+  
+ 
+
+  `DELETE`
+
+*  **URL Params**
+
+   **Required:**
+ 
+   `userId=[string]`
+   
+
+ * **Success Response:**
+  
+* **Code:** 200 <br />
+    **Content:** `{}`
+ 
+* **Error Response:**
+
+* **Code:** 401 UNAUTHORIZED <br />
+    **Content:** `{ "error" : "Please login" }`
+
+OR
+
+* **Code:** 404 MISSING RESOURCE <br />
+    **Content:** `{ "error" : "No such user exists" }`
+
+ 
+* **Sample Call:**
+ ```javascript
+this.http.delete("/users/1")
+.map(/* some code to extract JSON  response data */)
+.catch(/* error handling codes here */); 
+  ```
