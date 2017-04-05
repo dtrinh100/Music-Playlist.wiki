@@ -148,6 +148,7 @@ Passwords should never be passed through network as plain text. This is also for
    
 
    **Optional:**
+   
    `password=[string]`
   
    `first_name=[string]`
@@ -163,7 +164,7 @@ Passwords should never be passed through network as plain text. This is also for
  * **Success Response:**
   
 * **Code:** 200 <br />
-    **Content:** `[{  "password": "cleverpassword", "first_name": "David1", "last_name": "Trinh2", "pic_url": "www.example.com/newPic", "contributions": [/*some string*/], "my_playlist": /* New song object */ }]`
+    **Content:** `[{  "password": "cleverpassword", "first_name": "David1", "last_name": "Trinh2", "pic_url": "www.example.com/newPic", "contributions[index]": /*some string*/, "my_playlist[index]": {/* New song object */ }]`
  
 * **Error Response:**
 
