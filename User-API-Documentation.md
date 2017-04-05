@@ -136,7 +136,7 @@ Passwords should never be passed through network as plain text. This is also for
   
  
 
-  `PUT`
+  `PATCH`
 
 *  **URL Params**
 
@@ -147,7 +147,7 @@ Passwords should never be passed through network as plain text. This is also for
 *  **Data Params**
    
 
-   **Required:**
+   **Optional:**
    
    `password=[string]`
   
@@ -184,7 +184,7 @@ OR
  
 * **Sample Call:**
  ```javascript
-this.http.put("/users/1", body)
+this.http.patch("/users/1", body)
 .map(/* some code to extract JSON  response data */)
 .catch(/* error handling codes here */); 
   ```
