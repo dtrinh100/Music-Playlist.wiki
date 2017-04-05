@@ -86,14 +86,14 @@ this.http.get("/users/1")
 
 * **Data Params**
  
-**Required:**
+ **Required:**
   
-`username=[string]`
+  `username=[string]`
   `password=[string]`
 
-  **Optional:**
+ **Optional:**
   
-`first_name=[string]`
+  `first_name=[string]`
   `last_name=[string]`
   `pic_url=[string]`
   `contributions=[array]`
@@ -112,7 +112,7 @@ this.http.get("/users/1")
  
 * **Sample Call:**
  ```javascript
-this.http.post("/users")
+this.http.post("/users", body)
 .map(/* some code to extract JSON  response data */)
 .catch(/* error handling codes here */); 
   ```
