@@ -147,7 +147,7 @@ Passwords should never be passed through network as plain text. This is also for
 *  **Data Params**
    
 
-   **Optional:**
+   **Required:**
    
    `password=[string]`
   
