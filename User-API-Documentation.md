@@ -126,7 +126,7 @@ Passwords should never be passed through network as plain text. This is also for
 
 **Update A User**
 ----
-  Updates a user.
+  Partially updates a user.
 
 * **URL**
 
