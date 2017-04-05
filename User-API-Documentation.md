@@ -15,7 +15,7 @@
  * **Success Response:**
   
 * **Code:** 200 <br />
-    **Content:** `[{ "id" : 1, "first_name": "David", "last_name": "Trinh", "pic_url": "www.example.com/pic", "contributions": [], "my_playlist": [] }, { "id" : 2, "first_name": "Hector", "last_name": "Lovo", "pic_url": "www.example.com/pic", "contributions": [], "my_playlist": [] }]`
+    **Content:** `[{ "id" : 1, "username": "dtrinh100", "first_name": "David", "last_name": "Trinh", "pic_url": "www.example.com/pic", "contributions": [], "my_playlist": [] }, { "id" : 2, "username": "lovohh", "first_name": "Hector", "last_name": "Lovo", "pic_url": "www.example.com/pic", "contributions": [], "my_playlist": [] }]`
  
 * **Error Response:**
 
@@ -52,7 +52,54 @@ this.http.get("/users")
  * **Success Response:**
   
 * **Code:** 200 <br />
-    **Content:** `[{ "id" : 1, "first_name": "David", "last_name": "Trinh", "pic_url": "www.example.com/pic", "contributions": [], "my_playlist": [] }]`
+    **Content:** `[{ "id" : 1, "username": "dtrinh100", "first_name": "David", "last_name": "Trinh", "pic_url": "www.example.com/pic", "contributions": [], "my_playlist": [] }]`
+ 
+* **Error Response:**
+
+* **Code:** 401 UNAUTHORIZED <br />
+    **Content:** `{ "error" : "Please login" }`
+
+OR
+  * **Code:** 404 MISSING RESOURCE <br />
+    **Content:** `{ "error" : "No such user exists" }`
+ 
+* **Sample Call:**
+ ```javascript
+this.http.get("/users/1")
+.map(/* some code to extract JSON  response data */)
+.catch(/* error handling codes here */); 
+  ```
+**Create A User**
+----
+  Creates a user.
+
+* **URL**
+
+  /users
+
+* **Method:**
+  
+ 
+
+  `POST`
+
+
+* **Data Params**
+ **Required:**
+  `username=[string]`
+  `password=[string]`
+
+  **Optional:**
+  `first_name=[string]`
+  `last_name=[string]`
+  `pic_url=[string]`
+  `contributions=[array]`
+  `my_playlist=[array]`
+
+ * **Success Response:**
+  
+* **Code:** 201 <br />
+    **Content:** `[{ "id" : 1, "username": "dtrinh100", "password": "p@ss1234", "first_name": "David", "last_name": "", "pic_url": "www.example.com/pic", "contributions": [], "my_playlist": [] }]`
  
 * **Error Response:**
 
@@ -62,8 +109,10 @@ this.http.get("/users")
  
 * **Sample Call:**
  ```javascript
-this.http.get("/users/1")
+this.http.post("/users")
 .map(/* some code to extract JSON  response data */)
 .catch(/* error handling codes here */); 
   ```
 
+* **Notes:**
+Passwords should never be passed through network as plain text. This is also for demo purposes only.
