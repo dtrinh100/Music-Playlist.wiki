@@ -114,7 +114,7 @@ this.http.get("/songs/10")
  
 * **Sample Call:**
  ```javascript
-this.http.post("/songss", body)
+this.http.post("/songs", body)
 .map(/* some code to extract JSON  response data */)
 .catch(/* error handling codes here */); 
   ```
