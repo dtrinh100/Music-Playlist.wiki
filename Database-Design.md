@@ -46,18 +46,18 @@ Contributions {
 
 From these rules:
 * A `User` can have many `Song` in their playlist.
-* A `User` can contribute many `Song`
+* A `User` can contribute many `Song`.
 
 We get the following table-relationships:
-* `User` (one-to-many) `Contribution` AND `Contribution` (one-to-one) `Song`
-* `User` (one-to-many) `Playlist` AND `Playlist` (one-to-one) `Song`
+* `User` (one-to-many) `Contribution` AND `Contribution` (one-to-one) `Song`.
+* `User` (one-to-many) `Playlist` AND `Playlist` (one-to-one) `Song`.
 
 ### Database Schema ###
 ##### Constructor-Schema #####
 
 ```
 CREATE TABLE `User` (
-	`username` VARCHAR(255) NOT NULL AUTO_INCREMENT,
+	`username` VARCHAR(255) NOT NULL,
 	`f_name` VARCHAR(255) NOT NULL,
 	`l_name` VARCHAR(255) NOT NULL,
 	`pic_url` VARCHAR(255) NOT NULL,
@@ -65,21 +65,21 @@ CREATE TABLE `User` (
 );
 
 CREATE TABLE `Contribution` (
-	`id` INT NOT NULL,
+	`id` INT NOT NULL AUTO_INCREMENT,
 	`song_id` INT NOT NULL,
 	`username` VARCHAR(255) NOT NULL,
 	PRIMARY KEY (`id`)
 );
 
 CREATE TABLE `Playlist` (
-	`id` INT NOT NULL,
+	`id` INT NOT NULL AUTO_INCREMENT,
 	`song_id` INT NOT NULL,
 	`username` VARCHAR(255) NOT NULL,
 	PRIMARY KEY (`id`)
 );
 
 CREATE TABLE `Song` (
-	`id` INT NOT NULL,
+	`id` INT NOT NULL AUTO_INCREMENT,
 	`name` VARCHAR(255) NOT NULL,
 	`duration` INT NOT NULL,
 	`author` VARCHAR(255) NOT NULL,
