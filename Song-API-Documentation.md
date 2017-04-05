@@ -69,7 +69,7 @@ this.http.get("/songs/10")
 .map(/* some code to extract JSON  response data */)
 .catch(/* error handling codes here */); 
   ```
-**Create A User**
+**Create A Song**
 ----
   Creates a song.
 
