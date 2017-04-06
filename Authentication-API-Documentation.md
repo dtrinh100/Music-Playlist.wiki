@@ -30,11 +30,6 @@
 * **Code:** 401 UNAUTHORIZED <br />
     **Content:** `{ "success": false, "error" : "Wrong username or password" }`
 
-OR
-
-* **Code:** 404 MISSING RESOURCE <br />
-    **Content:** `{ "success": false, "error" : "User does not exist" }`
-
  
 * **Sample Call:**
  ```javascript
