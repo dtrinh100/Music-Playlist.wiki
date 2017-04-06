@@ -130,7 +130,7 @@ ALTER TABLE `User_Location` ADD CONSTRAINT `User_Location_fk0` FOREIGN KEY (`use
 ALTER TABLE `User_Location` ADD CONSTRAINT `User_Location_fk1` FOREIGN KEY (`location_id`) REFERENCES `Location`(`id`);
 ```
 
-###### It should be noted that `Playlist` and `Contribution` both have an `id` as their primary key but that the combination of the fields `song_id` and `username` could also serve as a composite primary key. ######
+###### It should be noted that `Playlist`, `Contribution`, and `User_Location` all have an `id` as their primary key but that the combination of the fields `song_id` and `username` could also serve as a composite primary key for the first two tables and `username` and `location_id` for the last one. ######
 
 ##### Destroyer-Schema #####
 ```
