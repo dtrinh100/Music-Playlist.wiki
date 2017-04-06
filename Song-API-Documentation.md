@@ -15,7 +15,7 @@
  * **Success Response:**
   
 * **Code:** 200 <br />
-    **Content:** `[{"id": 10, "name": "Cool Song", "artist_first_name": "David", "artist_last_name": "Trinh", "state": "VA", "country": "USA", "audio_link": "/pathTo/audio.mp3", "hits": 100}, {id: "1", "name": "zzz Song", "artist_first_name": "Bad", "artist_last_name": "Artist", "state": "", "country": "England", "audio_link": "/pathTo/audio.mp3", "hits": -20}]`
+    **Content:** `[{"id": 10, "name": "Cool Song", "artist_first_name": "David", "artist_last_name": "Trinh", "state": "VA", "country": "USA", "audio_link": "/pathTo/audio.mp3", "likes": 101, "dislikes": 1, "hits": 100}, {id: "1", "name": "zzz Song", "artist_first_name": "Bad", "artist_last_name": "Artist", "state": "", "country": "England", "audio_link": "/pathTo/audio.mp3", "likes": 0, "dislikes": 20, "hits": -20}]`
  
 * **Error Response:**
 
@@ -52,7 +52,7 @@ this.http.get("/songs")
  * **Success Response:**
   
 * **Code:** 200 <br />
-    **Content:** `[{"id": 10, "name": "Cool Song", "artist_first_name": "David", "artist_last_name": "Trinh", "state": "VA", "country": "USA", "audio_link": "/pathTo/audio.mp3", "hits": 100}]`
+    **Content:** `[{"id": 10, "name": "Cool Song", "artist_first_name": "David", "artist_last_name": "Trinh", "state": "VA", "country": "USA", "audio_link": "/pathTo/audio.mp3", "likes": 101, "dislikes": 1, "hits": 100}]`
  
 * **Error Response:**
 
@@ -119,13 +119,13 @@ this.http.post("/songs", body)
 .catch(/* error handling codes here */); 
   ```
 
-**Update A User**
+**Update Parts of A Song**
 ----
-  Partially updates a user.
+  Partially updates a song.
 
 * **URL**
 
-  /users/:userId
+  /songs/:songId
 
 * **Method:**
   
@@ -137,29 +137,31 @@ this.http.post("/songs", body)
 
    **Required:**
  
-   `userId=[string]`
+   `songId=[string]`
    
 *  **Data Params**
    
 
    **Optional:**
    
-   `password=[string]`
+   `name=[string]`
   
-   `first_name=[string]`
+   `audio_link=[string]`
   
-   `last_name=[string]`
+   `country=[string]`
   
-   `pic_url=[string]`
+   `state=[string]`
   
-   `contributions=[array]`
+   `likes=[integer]`
   
-   `my_playlist=[array]`
+   `dislikes=[integer]`
+
+   `hits=[integer]`
 
  * **Success Response:**
   
 * **Code:** 200 <br />
-    **Content:** `[{  "password": "cleverpassword", "first_name": "David1", "last_name": "Trinh2", "pic_url": "www.example.com/newPic", "contributions": [/*some new string(s)*/], "my_playlist": { [/*New song object(s)/*]  }]`
+    **Content:** `[{  "likes": 102, "hits": 101 }]`
  
 * **Error Response:**
 
@@ -174,23 +176,23 @@ OR
 OR
 
 * **Code:** 404 MISSING RESOURCE <br />
-    **Content:** `{ "error" : "No such user exists" }`
+    **Content:** `{ "error" : "No such song exists" }`
 
  
 * **Sample Call:**
  ```javascript
-this.http.patch("/users/1", body)
+this.http.patch("/songs/10", body)
 .map(/* some code to extract JSON  response data */)
 .catch(/* error handling codes here */); 
   ```
 
-**Delete A User**
+**Delete A Song**
 ----
-  Deletes user based on ID.
+  Deletes song based on ID.
 
 * **URL**
 
-  /users/:userId
+  /users/:songId
 
 * **Method:**
   
@@ -202,7 +204,7 @@ this.http.patch("/users/1", body)
 
    **Required:**
  
-   `userId=[string]`
+   `songId=[string]`
    
 
  * **Success Response:**
@@ -218,11 +220,11 @@ this.http.patch("/users/1", body)
 OR
 
 * **Code:** 404 MISSING RESOURCE <br />
-    **Content:** `{ "error" : "No such user exists" }`
+    **Content:** `{ "error" : "No such song exists" }`
 
  
 * **Sample Call:**
  ```javascript
-this.http.delete("/users/1")
+this.http.delete("/songs/1")
 .map(/* some code to extract JSON  response data */)
 .catch(/* error handling codes here */); 
