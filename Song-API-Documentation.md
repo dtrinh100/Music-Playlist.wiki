@@ -35,7 +35,7 @@ this.http.get("/songs")
 
 * **URL**
 
-  /users/:songId
+  /songs/:songId
 
 * **Method:**
   
