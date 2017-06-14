@@ -47,3 +47,34 @@ We get the following table-relationships:
 
 ### Database Schema ###
 
+```
+type (
+	User struct {
+		Id           	bson.ObjectId 	`bson:"_id,omitempty" json:"id"`
+		HashPassword 	[]byte        	`json:"hash_password,omitempty"`
+		Email        	string        	`json:"email"`
+		FirstName    	string        	`json:"first_name"`
+		LastName     	string        	`json:"last_name"`
+		PicUrl		string		`json:"pic_url"`
+		UserLocation	Location	`json:"user_location"`
+		Contributions	[]Song		`json:"contributions"`
+		Playlist	[]Song		`json:"my_playlist"`
+	}
+
+	Song struct {
+		Id          bson.ObjectId 	`bson:"_id,omitempty" json:"id"`
+		Title 	    string		`json:"title"`
+		Duration    time.Duration	`json:"duration"`
+		AudioPath   string		`json:"audio_path"`
+		Likes	    uint32		`json:"likes"`
+		Dislikes    uint32		`json:"dislikes"`
+	}
+
+	Location struct {
+		Id          bson.ObjectId 	`bson:"_id,omitempty" json:"id"`
+		Country	    string		`json:"country"`
+		State	    string		`json:"state"`
+		City	    string		`json:"city"`
+	}
+)
+```
