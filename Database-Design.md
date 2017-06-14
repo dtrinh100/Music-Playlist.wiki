@@ -78,3 +78,19 @@ type (
 	}
 )
 ```
+
+##### Indexing
+```
+	userIndex := mgo.Index{
+		Key:        []string{"email"},
+		Unique:     true,
+		Background: true,
+		Sparse:     true,
+	}
+
+	userCollection := session.DB("database_name").C("users")
+
+	if err = userCollection.EnsureIndex(userIndex); err != nil {
+		log.Fatalf("Failed To Add Index: %s\n", err)
+	}
+```
