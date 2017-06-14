@@ -33,32 +33,6 @@ Location {
 }
 ```
 
-##### Accessory Models #####
-
-```
-Playlist {
-  id: integer
-  song_id: integer
-  username: string
-}
-```
-
-```
-Contribution {
-  id: integer
-  song_id: integer
-  username: string
-}
-```
-
-```
-User_Location {
-  id: integer
-  username: integer
-  location_id: integer
-}
-```
-
 ### Model Relations ###
 
 From these rules:
