@@ -16,7 +16,7 @@ Docker Compose is a tool for defining and running multi-container Docker applica
 For more information on Docker Compose, visit the [Docker Compose docs]()
 
 ## Building An Image With Docker-Compose
-This section will discuss how one can build the multi-application image(s), using the `docker-compose` tool.
+This section will discuss how one can build the multi-application image, using the `docker-compose` tool.
 
 `docker-compose -f docker-compose.dev.yml build`
 
