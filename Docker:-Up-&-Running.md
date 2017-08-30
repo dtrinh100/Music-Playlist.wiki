@@ -19,7 +19,7 @@ This command-line builds the multi-application image from the `docker-compose.pr
 ## Running A Container With Docker-Compose
     `docker-compose -f docker-compose.prod.yml up`
 
-This command-line runs the multi-application image from the `docker-compose.prod.yml` file. If the `-f` flag is omitted, it defaults to `docker-compose.yml` -- the development environment. **Note** that when this command is ran, it will (re)build - if necessary - and start-up the container afterwards.
+This command-line runs the multi-application image from the `docker-compose.prod.yml` file. If the `-f` flag is omitted, it defaults to `docker-compose.yml` -- the development environment. **Note** that when this command is ran, it will (re)build -- if necessary -- and start-up the container afterwards.
 
 ## Cleaning Up Containers & Images
 
